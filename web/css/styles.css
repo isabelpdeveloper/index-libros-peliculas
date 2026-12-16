@@ -1,0 +1,322 @@
+/* =========================
+   VARIABLES DE DISEÑO
+   ========================= */
+:root {
+    --primary: #C47A4A;
+    --bg: #FAF8F5;
+    --card-bg: #FFFFFF;
+    --border: #E8E2DA;
+    --text: #2A2A2A;
+    --text-soft: #6F6A63;
+    --radius: 10px;
+}
+
+/* =========================
+   RESET BÁSICO
+   ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+   NAVBAR (BOOTSTRAP) COMPLETA
+   ========================= */
+
+/* altura natural de Bootstrap */
+.navbar {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+/* eliminamos padding lateral del container para que el logo quede pegado al borde */
+.navbar > .container,
+.navbar > .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+    display: flex;
+    justify-content: flex-start; /* todo a la izquierda */
+    align-items: center;
+    gap: 1rem; /* espacio entre logo y nav items */
+}
+
+/* LOGO */
+.navbar-brand {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    margin-right: 1rem; /* espacio entre logo y resto de navbar */
+}
+
+.navbar-logo {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* items centrados verticalmente */
+.navbar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* contenedor colapsable (nav items + buscador) */
+.navbar-collapse {
+    display: flex;
+    justify-content: flex-end; /* izquierda y derecha separadas */
+    flex-grow: 1;
+    align-items: center;
+}
+
+/* nav items izquierda */
+.navbar-nav.me-auto {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* buscador */
+.navbar form {
+    position: relative;
+    flex-shrink: 0; /* no se achica */
+}
+
+/* autocomplete buscador */
+#resultadosBusqueda {
+    position: absolute;
+    top: 100%;
+    right: 0; 
+    min-width: 350px; 
+    max-height: 350px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 2000;
+    margin-top: 10px;
+}
+
+#resultadosBusqueda .list-group-item {
+    padding: 15px; 
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    border-bottom: 1px solid #f0f0f0;
+}
+
+#resultadosBusqueda p {
+    margin-bottom: 2px;
+    line-height: 1.2;
+}
+
+#resultadosBusqueda strong {
+    font-size: 15px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+#resultadosBusqueda .list-group-item:last-child {
+    border-bottom: none;
+}
+
+#resultadosBusqueda .list-group-item.active {
+    background-color: #f0f2f5 !important;
+    color: #000 !important; 
+    border-left: 4px solid #007bff; 
+}
+
+/* nav items derecha */
+.navbar-nav:last-child {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* responsive: el logo sigue pegado al borde */
+@media (max-width: 991.98px) {
+    .navbar > .container,
+    .navbar > .container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+/* =========================
+   AUTOCOMPLETE BUSCADOR
+   ========================= */
+#resultadosBusqueda {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 350px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 2000;
+}
+
+#resultadosBusqueda .list-group-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+#resultadosBusqueda .list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+   ========================= */
+main {
+    flex: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* =========================
+   POSTS / TIMELINE
+   ========================= */
+.post {
+    background: var(--card-bg);
+    border: 1px solid #e5e5e5;
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    transition: box-shadow 0.2s ease;
+}
+
+.post:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.post h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.post p {
+    font-size: 15px;
+    color: #333;
+}
+
+/* =========================
+   PERFIL
+   ========================= */
+#perfil img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 16px;
+}
+
+#perfil h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+#perfil p {
+    font-size: 15px;
+    color: #444;
+}
+
+/* =========================
+   HERO (INICIO)
+   ========================= */
+.hero-logo {
+    max-width: 420px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+.main-footer {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e5e5;
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.footer-section h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-section p,
+.footer-section ul li {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section a {
+    text-decoration: none;
+    color: #666;
+}
+
+.footer-section a:hover {
+    color: #1a1a1a;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    color: #999;
+}

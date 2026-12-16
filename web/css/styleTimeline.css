@@ -1,0 +1,359 @@
+/* ============================================
+   AISLAMIENTO DE ESTILOS PARA ESTA PÁGINA
+   ============================================ */
+.home-page {
+    font-family: inherit;
+}
+
+/* ============================================
+   PALETA ACTUALIZADA (GRISES + AZULADO SUAVE)
+   ============================================ */
+:root {
+    --bg-card: #ffffff;
+    --bg-card-propio: #eef1f5;
+    --border-soft: #d1d5db;
+    --text-main: #111111;
+    --text-soft: #4b5563;
+    --accent: #6b7a8f;
+}
+
+/* ============================================
+   TITULARES PRINCIPALES (MISMA TIPOGRAFÍA QUE ACTIVIDAD RECIENTE)
+   ============================================ */
+.home-page h2,
+.home-page h3 {
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--text-main);
+    letter-spacing: -0.2px;
+    margin-bottom: 0.8rem;
+}
+
+/* Línea decorativa igual que timeline */
+.home-page h2::after,
+.home-page h3::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent);
+    margin-top: 6px;
+    border-radius: 2px;
+}
+
+/* ============================================
+   CONTENEDOR TIMELINE
+   ============================================ */
+body, main {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ============================================
+   EVENTO (ITEM FEED)
+   ============================================ */
+.evento {
+    display: flex;
+    gap: 16px;
+    padding: 16px 20px;
+    width: 100%;
+    box-sizing: border-box;
+
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--bg-card);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    opacity: 0;
+    transform: translateY(10px);
+    animation: appear 0.4s forwards;
+}
+
+.evento.propio {
+    background-color: var(--bg-card-propio);
+    border-color: var(--accent);
+}
+
+.evento:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ============================================
+   AVATAR
+   ============================================ */
+.evento-avatar img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+}
+
+/* ============================================
+   CABECERA
+   ============================================ */
+.evento-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+}
+
+.evento-usuario {
+    font-weight: 600;
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.evento-usuario:hover {
+    color: var(--accent);
+}
+
+.evento-icon {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.evento-fecha {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--text-soft);
+}
+
+/* ============================================
+   CONTENIDO
+   ============================================ */
+.evento-contenido h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.evento-contenido p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-soft);
+}
+
+/* ============================================
+   TÍTULO TIMELINE
+   ============================================ */
+.timeline h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent);
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+/* ============================================
+   ETIQUETAS
+   ============================================ */
+.evento .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+@keyframes appear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline::before,
+.timeline::after {
+    transform: translateY(10px);
+    opacity: 0;
+    animation: fadeInSide 0.6s forwards;
+}
+
+@keyframes fadeInSide {
+    to {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+}
+
+/* ============================================
+   TARJETAS DE PELÍCULAS (REDISEÑADAS)
+   ============================================ */
+.recom-card {
+    border: 1px solid var(--border-soft);
+    background-color: #f9fafb;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.recom-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.recom-card img {
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.recom-card .card-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.recom-card .btn {
+    background-color: var(--accent);
+    border: none;
+    padding: 4px 10px;
+}
+
+.recom-card .btn:hover {
+    background-color: #556070;
+}
+
+/* ============================================
+   LAYOUT HOME (2/3 + 1/3)
+   ============================================ */
+
+.home-layout {
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Columna izquierda mantiene estilo timeline */
+.timeline-col {
+    width: 100%;
+}
+
+/* Columna derecha */
+.curiosidades-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Estilo integrado con tu diseño */
+.curiosidad-card {
+    border: 1px solid var(--border-soft);
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.curiosidad-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.curiosidad-card:hover {
+    transform: translateY(-2px);
+    transition: 0.15s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+/* ============================================
+   MEJORA ESPACIADO CURIOSIDADES
+   ============================================ */
+
+.curiosidad-card {
+    padding: 24px 22px;   /* más aire interno */
+}
+
+.curiosidad-card div {
+    line-height: 1.55;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+}
+
+/* Espacio entre título generado por JS y texto */
+.curiosidad-card h2,
+.curiosidad-card h3 {
+    margin-bottom: 12px;
+}
+
+/* Separación del botón/enlace tipo Wikipedia */
+.curiosidad-card a {
+    display: inline-block;
+    margin-top: 14px;
+}
+/* Alinear curiosidades con inicio de timeline */
+.curiosidades-col {
+    padding-top: 24px;
+}
+
+
+.curiosidad-card blockquote {
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.curiosidad-card button {
+    border-radius: 6px;
+    padding: 5px 12px;
+}
+
+.curiosidad-card button:hover {
+    background-color: #556070;
+}
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .timeline::before,
+    .timeline::after {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        display: none;
+    }
+    /* Responsive: se apilan */
+@media (max-width: 992px) {
+    .home-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+}

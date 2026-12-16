@@ -1,0 +1,6 @@
+.env
+logs/
+*.log
+web/img/perfil/foto_*.jpg
+indexproyecto.sql
+.DS_Store

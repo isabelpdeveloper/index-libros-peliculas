@@ -1,0 +1,303 @@
+
+        body{
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .hero{
+            min-height: 80vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top right, rgba(33,37,41,0.05), transparent),
+                        radial-gradient(circle at bottom left, rgba(255,183,3,0.05), transparent);
+        }
+
+        .hero h1{
+            font-size: clamp(42px, 6vw, 84px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            animation: fadeUp .8s ease forwards;
+        }
+
+        .hero p{
+            max-width: 720px;
+            margin: 0 auto 40px;
+            font-size: 18px;
+            color: var(--gray-dark);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-actions{
+            display:flex;
+            gap:16px;
+            justify-content:center;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .btn-main{
+            padding:14px 26px;
+            border-radius:999px;
+            border:2px solid var(--black);
+            background: var(--black);
+            color: var(--white);
+            font-weight:700;
+            transition: all .3s ease;
+        }
+
+        .btn-main:hover{
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline{
+            padding:14px 26px;
+            border-radius:999px;
+            border:2px solid var(--black);
+            background: transparent;
+            font-weight:700;
+            transition: all .3s ease;
+        }
+
+        .btn-outline:hover{
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* ---------- SECCIONES ---------- */
+        section{
+            padding: 80px 0;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing:-.02em;
+            margin-bottom: 14px;
+        }
+
+        .section-subtitle{
+            text-align:center;
+            color: var(--gray-dark);
+            margin-bottom: 50px;
+        }
+
+        /* ---------- GRID ---------- */
+        .grid{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap:30px;
+        }
+
+        .card-item{
+            background: var(--gray);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transform: translateY(30px);
+            opacity:0;
+            transition: all .6s ease;
+        }
+
+        .card-item.visible{
+            transform: translateY(0);
+            opacity:1;
+        }
+
+        .card-item h3{
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .card-item p{
+            color: var(--gray-dark);
+        }
+
+        /* ---------- ICONOS GRANDES ---------- */
+        .big-icon{
+            font-size: 46px;
+            margin-bottom: 18px;
+        }
+
+        /* ---------- CTA ---------- */
+        .cta{
+            background: var(--black);
+            color: var(--white);
+            border-radius: 40px;
+            padding: 80px 30px;
+            text-align:center;
+        }
+
+        .cta h2{
+            font-size: 42px;
+            font-weight:900;
+            margin-bottom:20px;
+        }
+
+        .cta p{
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+/* --- CONTENEDORES DE RANKING --- */
+.seccion-ranking {
+    padding: 40px 0;
+    margin: 30px 0;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+#contenedor-top-peliculas, 
+#contenedor-top-libros {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 30px;
+    padding: 20px;
+    flex-wrap: wrap;
+    min-height: 350px;
+}
+
+/* --- TARJETAS (CARDS) COMUNES --- */
+.top-card {
+    background: #fff;
+    width: 190px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+    position: relative;
+    border: 1px solid #eee;
+}
+
+.top-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 30px 60px -12px rgba(33, 37, 41, 0.25), 
+                0 18px 36px -18px rgba(0, 0, 0, 0.3);
+}
+
+/* Efecto especial para el Puesto #1 */
+.top-card.gold-rank {
+    width: 230px;
+    border: 2px solid #ffb703;
+    z-index: 10;
+}
+
+/* Medallas de puesto */
+.medalla-puesto {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 38px;
+    height: 38px;
+    background: rgb(33, 37, 41);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.gold-rank .medalla-puesto {
+    background: linear-gradient(135deg, #ffb703, #ff8e00);
+    color: #fff;
+}
+
+/* --- IMÁGENES NÍTIDAS --- */
+.top-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    /* Mejora la nitidez en navegadores */
+    image-rendering: -webkit-optimize-contrast; 
+}
+
+.gold-rank img {
+    height: 330px;
+}
+
+/* --- TEXTOS E INFO --- */
+.info-top {
+    padding: 15px;
+    text-align: center;
+    background: white;
+}
+
+.info-top h4 {
+    margin: 0;
+    font-size: 15px;
+    color: rgb(33, 37, 41);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+}
+
+/* Diferenciación por tipo */
+#contenedor-top-peliculas .info-top p {
+    color: #ff4d6d; /* Rojo para Likes */
+    font-weight: 700;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+#contenedor-top-libros .info-top p {
+    color: #ffb703; /* Dorado para Estrellas */
+    font-weight: 700;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    #contenedor-top-peliculas, 
+    #contenedor-top-libros {
+        align-items: center;
+        gap: 15px;
+    }
+    .top-card, .top-card.gold-rank {
+        width: 160px;
+    }
+    .top-card img, .gold-rank img {
+        height: 220px;
+    }
+}
+
+/* --- REVEAL ANIMATIONS --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes brillo {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.3); transform: scale(1.1); }
+    100% { filter: brightness(1); }
+}
+
+.gold-rank .medalla-puesto {
+    animation: brillo 2s infinite ease-in-out;
+    border: 2px solid white;
+}
